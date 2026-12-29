@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block page_title %}My Dashboard – {{ emp.full_name }}{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card-modern p-3"><small class="text-muted">Employee ID</small><h4>{{ emp.employee_code }}</h4></div></div>
+  <div class="col-md-4"><div class="card-modern p-3"><small class="text-muted">Leave Balance</small><h4>{{ emp.leave_balance }} days</h4></div></div>
+  <div class="col-md-4"><div class="card-modern p-3"><small class="text-muted">Today's Status</small><h4>{{ my_att.status if my_att else 'Not Marked' }}</h4></div></div>
+</div>
+<div class="card-modern p-3">
+  <h6 class="fw-bold mb-2">My Assigned Tasks</h6>
+  <div class="table-responsive">
+    <table class="table table-sm">
+      <thead><tr><th>Title</th><th>Priority</th><th>Deadline</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for t in my_tasks %}
+        <tr><td>{{ t.title }}</td><td>{{ t.priority }}</td><td>{{ t.deadline or '-' }}</td><td>{{ t.status }}</td></tr>
+        {% else %}<tr><td colspan="4" class="text-muted">No tasks assigned.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
